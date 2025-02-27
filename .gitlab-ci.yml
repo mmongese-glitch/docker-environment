@@ -7,8 +7,11 @@ stages:          # List of stages for jobs, and their order of execution
   - run
 
 
-build-job:      # Builds the
+build-job:      # Builds the Docker image
   stage: build
+  image: docker:latest
+  services:
+    - docker:dind
   script:
     - echo "Building Docker image with Docker Compose..."
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
