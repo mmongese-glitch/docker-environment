@@ -1,0 +1,11 @@
+services:
+  progscript:
+    image: uoc/progscript:2024-2
+    container_name: progscript_container
+    volumes:
+      - .:/workdir
+    working_dir: /workdir
+    stdin_open: true
+    tty: true
+    user: "${UID:-1000}:${GID:-1000}"
+    entrypoint: ["/bin/bash"]

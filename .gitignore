@@ -1,0 +1,15 @@
+# Ignore IDE-specific files and folders
+
+### VSCode ###
+.vscode/
+*.code-workspace
+
+# Ignore VSCode extensions settings
+*.vsix
+
+### JetBrains IDEA (IntelliJ, PyCharm, WebStorm, etc.) ###
+.idea/
+*.iml
+*.ipr
+*.iws
+out/

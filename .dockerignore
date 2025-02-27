@@ -1,0 +1,25 @@
+# Ignore Docker-related files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Ignore version control and metadata
+.git
+.gitignore
+
+# Ignore system files and temporary files
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Ignore Python cache and environment files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
