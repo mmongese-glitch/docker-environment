@@ -35,8 +35,9 @@ run-job:
   image: registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:$IMAGE_TAG
   script:
     - echo "Running script inside the container..."
-    - chmod +x /workdir/run.sh
-    - /workdir/run.sh
+    - cd /builds/UOC/eimt/datascience/GCDA/prog-script/docker-environment/
+    - chmod +x run.sh
+    - bash run.sh
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
     - if: '$CI_COMMIT_BRANCH != "main"' 
