@@ -1,7 +1,7 @@
 services:
-  progscript:
-    image: uoc/progscript:2024-2
-    container_name: progscript_container
+  uoc-pscr:
+    image: "registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:${IMAGE_TAG:-2024-2}"
+    container_name: uoc-pscr
     volumes:
       - .:/workdir
     working_dir: /workdir

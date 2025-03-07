@@ -1,22 +1,41 @@
-# GitLab CI Pipeline, this file configures how GitLab will run a series of automated tasks to
-# build a Docker image for the course. Then, if available it will attemp to run the code in "run.sh" file
-# using that same image.
+# GitLab CI Pipeline - Automated build and execution of the Docker image
 
-stages:          # List of stages for jobs, and their order of execution
+variables:
+  IMAGE_TAG: "2024-2"  # Default tag for main
+
+stages:
   - build
   - run
 
-
-build-job:      # Builds the Docker image
+build-job:
   stage: build
   image: docker:latest
   services:
     - docker:dind
+  before_script:
+    - |
+      if [[ "$CI_COMMIT_BRANCH" != "main" ]]; then
+        export IMAGE_TAG="2024-2-${CI_COMMIT_BRANCH}"
+      fi
+      echo "Using IMAGE_TAG: $IMAGE_TAG"
   script:
     - echo "Building Docker image with Docker Compose..."
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker compose build
-    - docker tag uoc/progscript:2024-2 $CI_REGISTRY_IMAGE:2024-2
-    - docker push $CI_REGISTRY_IMAGE:2024-2
+    - docker push registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:$IMAGE_TAG
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH != "main"' 
+      when: manual  # Optional on non-main branches
 
-
+run-job:
+  stage: run
+  image: registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:$IMAGE_TAG
+  script:
+    - echo "Running script inside the container..."
+    - chmod +x /workdir/run.sh
+    - /workdir/run.sh
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH != "main"' 
+      when: manual  # Optional on non-main branches
