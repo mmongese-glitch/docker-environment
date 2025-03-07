@@ -1,93 +1,133 @@
-# Docker Environment
+# GNU/Linux Environment and Scripting with Docker
 
+## Overview
+This repository provides a structured environment for working with Docker-based development setups, Bash scripting, and basic data analysis using command-line tools. The exercises focus on:
 
+- Installing and configuring Docker containers
+- Creating Bash scripts to retrieve system information
+- Understanding relative/absolute paths
+- Processing datasets (CSV files) with command-line utilities like `cut`, `sort`, and `uniq`
+- Utilizing advanced Bash arrays for statistical calculations
 
-## Getting started
+By completing these exercises, users will gain practical skills in automation, data manipulation, and environment setup within a GNU/Linux system.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 1. Running the Docker Container
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+This section covers setting up and running a Docker container to ensure a consistent development environment.
 
-## Add your files
+### Steps:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+1. **Install Docker Desktop** on your machine.
+2. **Pull the required Docker image** using the following command:
+   ```sh
+   docker pull registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2024-2
+   ```
+3. **Run the Docker image interactively**, mapping a local directory to `/workdir` inside the container:
+   ```sh
+   docker run -it \
+       --name "uoc-pscr" \
+       -v "${PWD}:/workdir" \
+       registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2024-2 \
+   bash
+   ```
+4. **Install additional utilities** (e.g., `tree`) inside the running container:
+   ```sh
+   apt update && apt install -y tree
+   ```
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/UOC/eimt/datascience/GCDA/prog-script/docker-environment.git
-git branch -M main
-git push -uf origin main
-```
+## 2. Development Environment
 
-## Integrate with your tools
+Using **Visual Studio Code** with the **Dev Containers** extension is recommended, particularly for Windows and macOS users. This setup allows working within an active container using VS Code’s remote development features.
 
-- [ ] [Set up project integrations](https://gitlab.com/UOC/eimt/datascience/GCDA/prog-script/docker-environment/-/settings/integrations)
+### Steps:
+1. Install **Visual Studio Code** and the **Dev Containers** extension.
+2. Attach VS Code to the running container:
+   - Open VS Code and search for `> Dev Containers: Attach to Running Container`.
+   - Select the running container.
+3. Work inside the `/workdir` directory to ensure all changes persist in the mapped local folder.
 
-## Collaborate with your team
+For more details, see:
+- [VS Code Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+- [VS Code Dev Container Documentation](https://code.visualstudio.com/docs/devcontainers/containers)
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### Alternative Setup (For Linux Users)
+If using **Docker CLI** instead of Docker Desktop, start an interactive container session from the desired host directory:
+   ```sh
+   docker run -it \
+       --name "uoc-pscr" \
+       -v "${PWD}:/workdir" \
+       registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2024-2 \
+   bash
+   ```
+To stop the container, type `exit`. To restart the same container:
+   ```sh
+   docker start -ai uoc-pscr
+   ```
 
-## Test and Deploy
+### Optional: Using Git for Version Control
+If you are familiar with Git or want to learn, consider cloning the repository:
 
-Use the built-in continuous integration in GitLab.
+1. Create a [GitLab](https://gitlab.com/) account (you can register using a Google account).
+2. Access the repository: [UOC Data Science Repository](https://gitlab.com/UOC/eimt/datascience/GCDA/prog-script/docker-environment)
+3. Click **Fork** to create a personal copy of the repository.
+4. Clone the repository to your local machine:
+   ```sh
+   git clone https://gitlab.com/your-username/docker-environment.git
+   ```
+5. If using VS Code, open the cloned repository and leverage **Docker Compose** to simplify container management:
+   ```sh
+   docker compose run uoc-pscr
+   ```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+For more details:
+- [Git & VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
+- [Docker Compose Guide](https://docs.docker.com/compose/gettingstarted/)
+- [GitLab VS Code Integration](https://docs.gitlab.com/editor_extensions/visual_studio_code/)
 
-***
+## 3. First Bash Script
 
-# Editing this README
+Create a Bash script to retrieve and display system information.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Steps:
+1. **Create a script** in `/workdir` named `script1_3.sh` with the following content:
+   ```sh
+   #!/bin/bash
+   echo "UOC Pscr 2024-2025-2"
+   
+   echo "Ubuntu version:"
+   lsb_release -a
+   
+   echo "Regional settings:"
+   locale
+   
+   echo "gawk software: "
+   awk -W version 2> /dev/null | head -1
+   
+   echo "jq software: "
+   jq --version
+   
+   echo "xml software: "
+   xmlstarlet --version
+   
+   echo "csvkit software: "
+   apt list --installed csvkit
+   
+   echo "curl software: " 
+   curl --version | head -1
+   ```
+2. **Grant execution permissions**:
+   ```sh
+   chmod +x script1_3.sh
+   ```
+3. **Run the script**:
+   ```sh
+   ./script1_3.sh
+   ```
 
-## Suggestions for a good README
+### Important Notes:
+- Ensure all symbols (quotes, hyphens, etc.) are correctly typed.
+- Do **not** execute commands manually; run the script as a whole.
+- If you see the message `No LSB modules are available`, ignore it—it is not an issue.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---
+This repository provides a foundation for working with scripting, automation, and Docker-based environments, and does not overwrite your assignment from Canvas. Happy coding!
