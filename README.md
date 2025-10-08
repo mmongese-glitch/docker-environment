@@ -20,14 +20,14 @@ This section covers setting up and running a Docker container to ensure a consis
 1. **Install Docker Desktop** on your machine.
 2. **Pull the required Docker image** using the following command:
    ```sh
-   docker pull registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2024-2
+   docker pull registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2025-1
    ```
 3. **Run the Docker image interactively**, mapping a local directory to `/workdir` inside the container:
    ```sh
    docker run -it \
        --name "uoc-pscr" \
        -v "${PWD}:/workdir" \
-       registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2024-2 \
+       registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2025-1 \
    bash
    ```
 4. **Install additional utilities** (e.g., `tree`) inside the running container:
@@ -56,7 +56,7 @@ If using **Docker CLI** instead of Docker Desktop, start an interactive containe
    docker run -it \
        --name "uoc-pscr" \
        -v "${PWD}:/workdir" \
-       registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2024-2 \
+       registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:2025-1 \
    bash
    ```
 To stop the container, type `exit`. To restart the same container:
@@ -89,32 +89,8 @@ For more details:
 Create a Bash script to retrieve and display system information.
 
 ### Steps:
-1. **Create a script** in `/workdir` named `script1_3.sh` with the following content:
-   ```sh
-   #!/bin/bash
-   echo "UOC Pscr 2024-2025-2"
-   
-   echo "Ubuntu version:"
-   lsb_release -a
-   
-   echo "Regional settings:"
-   locale
-   
-   echo "gawk software: "
-   awk -W version 2> /dev/null | head -1
-   
-   echo "jq software: "
-   jq --version
-   
-   echo "xml software: "
-   xmlstarlet --version
-   
-   echo "csvkit software: "
-   apt list --installed csvkit
-   
-   echo "curl software: " 
-   curl --version | head -1
-   ```
+1. **Create a script** in `/workdir` named `script1_3.sh` with the content described in the document
+
 2. **Grant execution permissions**:
    ```sh
    chmod +x script1_3.sh

@@ -1,7 +1,7 @@
 # GitLab CI Pipeline - Automated build and execution of the Docker image
 
 variables:
-  IMAGE_TAG: "2024-2"  # Default tag for main
+  IMAGE_TAG: "2025-1"  # Default tag for main
 
 stages:
   - build

@@ -1,23 +1,26 @@
 #!/bin/bash
-echo "UOC Pscr  2024-2025-2"
-
+echo "UOC Pscr  2025-2026-1"
+ 
+echo "=== INFORMACIÓN BÁSICA ==="
 echo "Ubuntu version:"
 lsb_release -a
-
 echo "Regional settings:"
 locale
-
-echo "gawk software: "
-awk -W version 2> /dev/null | head -1
-
-echo "jq software: "
+echo "gawk software:"
+awk -W version 2>/dev/null | head -1
+echo "jq software:"
 jq --version
-
-echo "xml software: "
-xmlstarlet --version
-
-echo "csvkit software: "
-apt list --installed csvkit
-
-echo "curl software: " 
+echo "curl software:"
 curl --version | head -1
+
+echo -e "\n=== INFORMACIÓN DE DISCO Y MEMORIA ==="
+free -h | head -2
+df -h / | awk 'NR==2{print "Disco principal: "$2" usado, "$4" libre"}'
+
+echo -e "\n=== INFORMACIÓN DE RED ==="
+echo "IP: $(hostname -I 2>/dev/null || echo 'No  disponible')"
+echo "Hostname: $(hostname)"
+
+echo -e "\n=== INFORMACIÓN DE USUARIO ==="
+echo "Usuario: $(whoami)"
+echo "Shell: $SHELL"
