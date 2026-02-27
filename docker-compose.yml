@@ -1,6 +1,6 @@
 services:
   uoc-pscr:
-    image: "registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:${IMAGE_TAG:-2025-1}"
+    image: "registry.gitlab.com/uoc/eimt/datascience/gcda/prog-script/docker-environment:${IMAGE_TAG:-2025-2}"
     build:
         context: .
     container_name: uoc-pscr
